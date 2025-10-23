@@ -23,14 +23,14 @@ export class UsuariosService {
   }
 
   crearUsuario(payload: UsuarioPayload): Observable<Usuario> {
-    return this.http.post<Usuario>(this.javaUrl, payload);
+    return this.http.post<Usuario>(this.nodeUrl, payload);
   }
 
   actualizarUsuario(id: number, payload: UsuarioPayload): Observable<Usuario> {
-    return this.http.put<Usuario>(`${this.javaUrl}/${id}`, payload);
+    return this.http.put<Usuario>(`${this.nodeUrl}/${id}`, payload);
   }
 
   eliminarUsuario(id: number): Observable<void> {
-    return this.http.delete<void>(`${this.javaUrl}/${id}`);
+    return this.http.delete<void>(`${this.nodeUrl}/${id}`);
   }
 }

@@ -1,5 +1,5 @@
 export const environment = {
   production: false,
-  nodeApiUrl: 'http://localhost:3001/api/usuarios',
-  javaApiUrl: 'http://localhost:8081/api/java/usuarios',
+  nodeApiUrl: 'https://registro-usuarios-p.onrender.com/api/usuarios',
+ javaApiUrl: 'https://registro-usuarios-p.onrender.com/api/java/usuarios',
 };
