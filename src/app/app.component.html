@@ -1,0 +1,26 @@
+<div class="app-shell">
+  <header class="app-header">
+    <div class="brand">
+      <span class="brand-accent"></span>
+      <div class="brand-text">
+        <h1>{{ title }}</h1>
+        <p class="subtitle">Administra usuarios con microservicios Node.js, Java y un frontend Angular elegante.</p>
+      </div>
+    </div>
+    <button type="button" class="theme-toggle" (click)="toggleTheme()">
+      <span class="icon" aria-hidden="true">{{ isDarkMode ? '🌙' : '☀️' }}</span>
+      <span>{{ isDarkMode ? 'Modo oscuro' : 'Modo claro' }}</span>
+    </button>
+  </header>
+
+  <main class="app-main">
+    <section class="app-content">
+      <router-outlet />
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <span>Microservicios: Node.js · Java · PostgreSQL</span>
+    <span class="signature">Angular CRUD · Prueba técnica</span>
+  </footer>
+</div>

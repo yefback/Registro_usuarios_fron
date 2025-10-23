@@ -1,0 +1,92 @@
+<section class="usuarios-page">
+  <div class="messages">
+    <div class="success" *ngIf="successMessage">{{ successMessage }}</div>
+    <div class="error" *ngIf="errorMessage">{{ errorMessage }}</div>
+  </div>
+
+  <div class="cards">
+    <article class="card">
+      <div class="card-title">
+        <h2>Crear usuario</h2>
+        <p>Registra nuevos usuarios en la base de datos a través del microservicio Java.</p>
+      </div>
+
+      <form [formGroup]="createForm" (ngSubmit)="crearUsuario()" class="user-form">
+        <div class="field">
+          <label for="nombre">Nombre completo</label>
+          <input id="nombre" type="text" placeholder="Ej. Ana García" formControlName="nombre" />
+          <p class="error" *ngIf="obtenerErrores(createForm, 'nombre')">{{ obtenerErrores(createForm, 'nombre') }}</p>
+        </div>
+
+        <div class="field">
+          <label for="correo">Correo electrónico</label>
+          <input id="correo" type="email" placeholder="usuario@correo.com" formControlName="correo" />
+          <p class="error" *ngIf="obtenerErrores(createForm, 'correo')">{{ obtenerErrores(createForm, 'correo') }}</p>
+        </div>
+
+        <div class="field">
+          <label for="edad">Edad</label>
+          <input id="edad" type="number" min="0" placeholder="Ej. 28" formControlName="edad" />
+          <p class="error" *ngIf="obtenerErrores(createForm, 'edad')">{{ obtenerErrores(createForm, 'edad') }}</p>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="primary-btn" [disabled]="loading">Crear usuario</button>
+        </div>
+      </form>
+    </article>
+
+    <article class="card usuarios-list">
+      <div class="card-title">
+        <h2>Usuarios registrados</h2>
+        <p>Consulta, edita o elimina usuarios en tiempo real.</p>
+      </div>
+
+      <div *ngIf="loading" class="loading">Cargando usuarios...</div>
+      <div *ngIf="!loading && usuarios.length === 0" class="empty">No hay usuarios registrados.</div>
+
+      <table *ngIf="!loading && usuarios.length > 0">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Correo</th>
+            <th>Edad</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let usuario of usuarios">
+            <td>{{ usuario.id }}</td>
+            <td>
+              <input type="text" [formControl]="getEditControl(usuario.id, 'nombre')" />
+              <p class="error" *ngIf="obtenerErrores(editForms[usuario.id], 'nombre')">
+                {{ obtenerErrores(editForms[usuario.id], 'nombre') }}
+              </p>
+            </td>
+            <td>
+              <input type="email" [formControl]="getEditControl(usuario.id, 'correo')" />
+              <p class="error" *ngIf="obtenerErrores(editForms[usuario.id], 'correo')">
+                {{ obtenerErrores(editForms[usuario.id], 'correo') }}
+              </p>
+            </td>
+            <td>
+              <input type="number" [formControl]="getEditControl(usuario.id, 'edad')" />
+              <p class="error" *ngIf="obtenerErrores(editForms[usuario.id], 'edad')">
+                {{ obtenerErrores(editForms[usuario.id], 'edad') }}
+              </p>
+            </td>
+            <td class="acciones">
+              <button type="button" class="save" (click)="actualizarUsuario(usuario.id)" [disabled]="loading">
+                Guardar
+              </button>
+              <button type="button" class="danger" (click)="eliminarUsuario(usuario.id)" [disabled]="loading">
+                Eliminar
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </article>
+  </div>
+</section>
